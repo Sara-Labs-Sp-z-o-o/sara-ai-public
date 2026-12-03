@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Wypróbuj adaptacyjny dobór zadań i porównaj cechy językowe tekstów na syntetycznych przykładach.">
+  <title>Wypróbuj mechanizmy | Case study Sara AI</title>
+  <link rel="icon" href="../../assets/brand/sara-favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../assets/fonts/type.css">
+  <link rel="stylesheet" href="../../assets/styles/site.css">
+  <link rel="stylesheet" href="../../demo/demo.css">
+  <script type="module" src="../../demo/demo.mjs"></script>
+  <link rel="alternate" hreflang="en" href="../../demo/">
+</head>
+<body class="demo-page">
+  <a class="skip-link" href="#main">Przejdź do treści</a>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="identity" href="../"><img src="../../assets/brand/sara-logo-dark.svg" width="224" height="56" alt="Case study Sara AI"></a>
+      <nav class="site-nav" aria-label="Case study">
+        <a href="../">Case study</a>
+        <a href="../technical/">Technologia</a>
+        <a href="../screens/">Ekrany</a>
+        <a href="./" aria-current="page">Demo</a>
+        <a class="language-link" href="../../demo/" hreflang="en" lang="en" aria-label="EN, English">EN</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="shell demo-shell">
+    <header class="demo-intro">
+      <p class="eyebrow">Case study Sara AI</p>
+      <h1>Wypróbuj mechanizmy</h1>
+      <p>Zobacz, jak odpowiedź zmienia dobór zadań, lub porównaj cechy językowe dwóch tekstów.</p>
+      <nav class="demo-nav" aria-label="Na tej stronie">
+        <a href="#adaptive">Diagnoza adaptacyjna <span aria-hidden="true">↓</span></a>
+        <a href="#text-signals">Porównanie tekstów <span aria-hidden="true">↓</span></a>
+      </nav>
+    </header>
+
+    <section class="demo-section" id="adaptive" aria-labelledby="adaptive-title">
+      <header class="demo-heading">
+        <h2 id="adaptive-title">Rozwiąż sześć zadań</h2>
+        <p>Każda odpowiedź wpływa na oszacowanie poziomu i może zmienić trudność następnego zadania. Demo korzysta z syntetycznych zadań i umownej skali. Sara AI używa odrębnego silnika diagnostycznego.</p>
+      </header>
+
+      <p class="demo-note" id="adaptive-fallback">Włącz JavaScript, aby uruchomić demo. W przykładowym przebiegu poprawna odpowiedź podnosi oszacowanie z 3,00 do 3,70, a kolejne zadanie ma trudność 4.</p>
+
+      <div class="assessment" id="adaptive-demo" hidden>
+        <div class="question-workspace">
+          <div class="question-header">
+            <div class="question-counter">
+              <strong id="demo-progress">Zadanie 1 z 6</strong>
+              <span id="question-difficulty">Trudność 3 / 5</span>
+            </div>
+            <button type="button" class="demo-reset" id="demo-reset">Zacznij od nowa</button>
+          </div>
+          <progress id="demo-completed" aria-label="Udzielone odpowiedzi" max="6" value="0"></progress>
+
+          <form id="adaptive-form">
+            <fieldset id="answer-fieldset">
+              <legend lang="en" id="item-prompt" tabindex="-1"></legend>
+              <div id="item-choices" lang="en" class="demo-choices"></div>
+            </fieldset>
+
+            <div class="answer-feedback" id="demo-feedback" role="status" hidden></div>
+
+            <div class="question-actions">
+              <button type="submit" class="button" id="check-answer">Sprawdź odpowiedź</button>
+              <button type="button" class="button" id="next-question" aria-describedby="demo-feedback" hidden>Następne zadanie <span aria-hidden="true">→</span></button>
+            </div>
+          </form>
+
+          <section class="demo-complete" id="demo-complete" aria-labelledby="complete-title" hidden>
+            <h3 id="complete-title" tabindex="-1">Koniec próby</h3>
+            <p id="complete-summary"></p>
+          </section>
+        </div>
+
+        <section class="model-workspace" aria-labelledby="model-title">
+          <header class="model-header">
+            <div>
+              <p class="eyebrow" id="model-title">Oszacowanie poziomu</p>
+              <p class="model-value"><strong id="demo-estimate">3.00</strong><span> / 5</span></p>
+            </div>
+            <p class="model-change" id="demo-change">Wartość początkowa</p>
+          </header>
+          <figure class="demo-plot">
+            <figcaption>Trudność i poziom w kolejnych zadaniach</figcaption>
+            <div class="plot-area">
+              <svg id="demo-chart" viewBox="0 0 360 200" aria-hidden="true" focusable="false"></svg>
+              <p class="plot-empty" id="plot-empty">Odpowiedz na pytanie, aby zobaczyć wykres.</p>
+            </div>
+            <div class="demo-keys" aria-hidden="true"><span>Trudność zadania</span><span>Oszacowanie</span></div>
+          </figure>
+          <details class="demo-log">
+            <summary>Dane wykresu</summary>
+            <table class="demo-table">
+              <caption class="demo-visually-hidden">Rozwiązane zadania i oszacowanie poziomu po każdej odpowiedzi</caption>
+              <thead><tr><th scope="col">Zadanie</th><th scope="col">Trudność</th><th scope="col">Oszacowanie</th><th scope="col">Odpowiedź</th></tr></thead>
+              <tbody id="demo-log"><tr><td colspan="4">Brak odpowiedzi.</td></tr></tbody>
+            </table>
+          </details>
+        </section>
+      </div>
+
+      <details class="demo-method">
+        <summary>Jak demo dobiera następne zadanie</summary>
+        <p>Oszacowanie zaczyna się od 3 na umownej skali od 1 do 5. Poprawna odpowiedź podnosi wartość, a błędna ją obniża. Kolejne odpowiedzi mają coraz mniejszy wpływ. Demo wybiera niewykorzystane zadanie o trudności możliwie bliskiej oszacowaniu.</p>
+        <p>Aktualizacja korzysta z uproszczonej aproksymacji stochastycznej. Docelowy odsetek poprawnych odpowiedzi i trudności zadań dobrano do celów dydaktycznych. Sześć odpowiedzi z tej puli nie wystarcza do wiarygodnej oceny umiejętności. <a href="https://doi.org/10.1214/aoms/1177729586">Robbins and Monro, 1951</a>.</p>
+      </details>
+    </section>
+
+    <section class="demo-section" id="text-signals" aria-labelledby="text-title">
+      <header class="demo-heading">
+        <h2 id="text-title">Porównaj dwa teksty</h2>
+        <p>Wybierz dwie próbki, aby porównać długość zdań i słownictwo. Metryki opisują tekst. Ocena biegłości wymaga sprawdzenia, jak dana osoba posługuje się językiem.</p>
+      </header>
+      <p class="demo-note" id="text-fallback">Pierwsze dwie próbki mają średnio 6,7 i 19,0 słowa na zdanie. Włącz JavaScript, aby zmienić próbki.</p>
+      <div id="text-demo" hidden>
+        <div class="demo-samples">
+          <div class="sample-card">
+            <label for="sample-a">Próbka A</label>
+            <select id="sample-a"></select>
+            <blockquote lang="en" id="sample-quote-a"></blockquote>
+          </div>
+          <div class="sample-card">
+            <label for="sample-b">Próbka B</label>
+            <select id="sample-b"></select>
+            <blockquote lang="en" id="sample-quote-b"></blockquote>
+          </div>
+        </div>
+        <div class="comparison-results">
+          <table class="demo-table">
+            <caption>Cechy próbek</caption>
+            <thead><tr><th scope="col">Cecha</th><th scope="col" id="sample-name-a">Próbka A</th><th scope="col" id="sample-name-b">Próbka B</th></tr></thead>
+            <tbody id="sample-metrics"></tbody>
+          </table>
+          <p id="sample-status" class="demo-visually-hidden" role="status"></p>
+        </div>
+      </div>
+      <p class="demo-reference"><a href="https://www.coe.int/en/web/common-european-framework-reference-languages/cefr-descriptors">Deskryptory CEFR Rady Europy</a></p>
+    </section>
+
+    <footer class="demo-exit">
+      <a class="text-link" href="../technical/#diagnostic">← Wróć do opisu diagnozy</a>
+      <a class="text-link" href="../">Przeczytaj case study →</a>
+    </footer>
+  </main>
+
+  <footer class="site-footer"><div class="shell footer-inner"><span>Sara Labs sp. z o.o.</span></div></footer>
+</body>
+</html>

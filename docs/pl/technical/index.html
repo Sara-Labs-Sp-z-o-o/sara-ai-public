@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Decyzje techniczne stojące za adaptacyjną diagnozą Sara AI i rejestracją uwzględniającą wiek ucznia.">
+  <title>Decyzje techniczne | Case study Sara AI</title>
+  <link rel="icon" href="../../assets/brand/sara-favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../assets/fonts/type.css">
+  <link rel="stylesheet" href="../../assets/styles/site.css">
+  <link rel="stylesheet" href="../../assets/styles/deep-dive.css">
+  <link rel="alternate" hreflang="en" href="../../technical/">
+</head>
+<body class="deep-page">
+  <a class="deep-skip" href="#main">Przejdź do treści</a>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="identity" href="../"><img src="../../assets/brand/sara-logo-dark.svg" width="224" height="56" alt="Case study Sara AI"></a>
+      <nav class="site-nav" aria-label="Case study">
+        <a href="../">Case study</a>
+        <a href="./" aria-current="page">Technologia</a>
+        <a href="../screens/">Ekrany</a>
+        <a href="../demo/">Demo</a>
+        <a class="language-link" href="../../technical/" hreflang="en" lang="en" aria-label="EN, English">EN</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="deep-hero">
+      <div class="shell">
+        <p class="eyebrow">Technologia i wdrożenie</p>
+        <h1>Jak działa Lekcja Zero</h1>
+        <p class="section-lead">Krótka diagnoza pomaga uczniom znaleźć punkt wyjścia do przygotowań. Sara AI szacuje trudność zadań, dopasowuje je do odpowiedzi i pokazuje gotowość do wybranego egzaminu.</p>
+        <nav class="deep-nav" aria-label="Na tej stronie">
+          <a href="#architecture">Architektura</a>
+          <a href="#diagnostic">Diagnoza adaptacyjna</a>
+          <a href="#delivery">Prace techniczne</a>
+          <a href="#responsible-ai">Odpowiedzialne AI</a>
+        </nav>
+      </div>
+    </div>
+
+    <section class="shell deep-section" id="architecture">
+      <div class="deep-two">
+        <div>
+          <h2>Gdzie zapadają decyzje o przebiegu sesji?</h2>
+          <p>Lekcja Zero łączy rozwiązywanie zadań z rozmową z AI. Przeglądarka wyświetla zadania, steruje mikrofonem i obsługuje przebieg rozmowy. Backend prowadzi sesję i ocenia odpowiedzi. Interfejs i diagnozę można dzięki temu testować względem tych samych zasad sesji.</p>
+          <p>Podczas przebudowy zespół przeszedł od prototypu we Flasku z HTML, JavaScriptem i SQLite do klienta w React i TypeScript, backendu w FastAPI i bazy PostgreSQL. Za logowanie odpowiada Supabase Auth, a usługi aplikacji działają w Google Cloud. Rozdzielenie zadań klienta i serwera ułatwiło równoległą pracę nad interfejsem, zasadami diagnozy i integracją głosową.</p>
+        </div>
+        <figure class="deep-figure">
+          <img width="468" height="398" src="../../assets/diagrams/technical-architecture-pl.svg" loading="lazy" decoding="async" alt="Interfejs React wymienia stan sesji i zadania z usługami FastAPI. Przeglądarka obsługuje rozmowę w czasie rzeczywistym. Backend łączy się z silnikiem diagnozy, pulą zadań i danymi.">
+          <figcaption>Podział odpowiedzialności w Lekcji Zero.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="shell deep-section" id="diagnostic">
+      <div class="deep-heading">
+        <h2>Od trudności zadania do gotowości egzaminacyjnej</h2>
+        <p>Zadanie może mieć proste słownictwo i nadal wymagać trudnej odpowiedzi. Polecenie, mylące odpowiedzi i sposób rozumowania wpływają na to, co sprawdza. Diagnoza uwzględnia te różnice, zanim potraktuje odpowiedź jako informację o poziomie ucznia.</p>
+      </div>
+
+      <figure class="deep-figure deep-stages">
+        <picture>
+          <source media="(max-width: 47rem)" srcset="../../assets/diagrams/diagnostic-stages-vertical-pl.svg" width="360" height="358">
+          <img width="840" height="226" src="../../assets/diagrams/diagnostic-stages-pl.svg" loading="lazy" decoding="async" alt="Najpierw szacujemy trudność zadań w puli. Podczas Lekcji Zero odpowiedzi aktualizują szacunek poziomu i pomagają dobrać kolejne zadanie. Na koniec system odnosi zebrane informacje do wymagań egzaminu.">
+        </picture>
+        <figcaption>Trzy etapy diagnozy. Każdy odpowiada na inne pytanie.</figcaption>
+      </figure>
+
+      <div class="deep-breakdown">
+        <section>
+          <header><span>Przed sesją</span><h3>Jak wymagające jest to zadanie?</h3></header>
+          <div>
+            <p>Zanim zadanie trafi do ucznia, zespół analizuje słownictwo, budowę i czytelność zdań, format zadania oraz warianty odpowiedzi. Lokalne modele językowe dostarczają informacji o użyciu języka w kontekście, a LLM proponuje dodatkową ocenę. Mechanizm porównuje oszacowania i ogranicza wpływ wartości odstających. Raport z eksperymentu opisuje pulę około 300 zadań przygotowaną przy udziale eksperta dydaktyki Marka Molendy.</p>
+            <p class="deep-flow"><span>Treść zadania</span><span>Cechy języka i formatu</span><span>Szacowana trudność</span></p>
+            <p>Europejski system opisu kształcenia językowego (CEFR) daje wspólne ramy opisu biegłości. Etykieta zgodna z CEFR opisuje szacowany poziom zadania. Ocena biegłości ucznia wymaga danych o tym, co potrafi w różnych działaniach językowych.</p>
+          </div>
+        </section>
+
+        <section>
+          <header><span>Podczas Lekcji Zero</span><h3>Co mówi nam ta odpowiedź?</h3></header>
+          <div>
+            <p>Komputerowy test adaptacyjny (CAT) aktualizuje oszacowanie poziomu po kolejnych odpowiedziach. Sara AI używa modelu odpowiedzi na zadanie, by oceniać wykonanie w kontekście trudności. Następne zadanie musi dawać użyteczną informację i pasować do diagnozy. Uwzględnia się różne formaty i unika powtórek.</p>
+            <p class="deep-flow deep-loop"><span>Wybór zadania</span><span>Ocena odpowiedzi</span><span>Aktualizacja poziomu</span></p>
+          </div>
+        </section>
+
+        <section>
+          <header><span>Po sesji</span><h3>Co warto ćwiczyć dalej?</h3></header>
+          <div>
+            <p>Wynik podsumowuje wykonanie w zbadanych obszarach względem wymagań wybranego egzaminu. Wkład trudnego zadania zależy od tego, co uczeń wykazał w odpowiedzi. Rozmowa z Sarą może pomóc omówić przebieg, a wynik gotowości opiera się na odpowiedziach w zadaniach.</p>
+            <p class="deep-flow"><span>Odpowiedzi w zadaniach</span><span>Wymagania egzaminu</span><span>Informacja o gotowości</span></p>
+            <p>Wynik pomaga zaplanować ćwiczenia. Certyfikowanie biegłości lub przewidywanie wyniku egzaminu wymagałoby odrębnych danych i walidacji.</p>
+          </div>
+        </section>
+      </div>
+
+      <p class="deep-ref">Opisy poziomów biegłości <a href="https://www.coe.int/en/web/common-european-framework-reference-languages/cefr-descriptors">Deskryptory CEFR Rady Europy</a>.</p>
+      <p><a class="text-link" href="../demo/#adaptive">Wypróbuj niezależne demo diagnozy adaptacyjnej →</a></p>
+    </section>
+
+    <section class="shell deep-section" id="delivery">
+      <div class="deep-two">
+        <div>
+          <h2>Co zmieniło się po pierwszych próbach z uczniami</h2>
+          <p>Franciszek Rudziński zbudował rdzeń silnika adaptacyjnego w sierpniu 2026 r., a we wrześniu współtworzył pierwszą ocenę gotowości. Wiktor Witkowski pracował nad ścieżką ucznia i zmianami, które powiązały gotowość z punktami zdobytymi za odpowiedzi oraz umożliwiły wcześniejsze zakończenie. Zespół dopracowywał czas, punktację częściową, rozmowę i sposób prezentacji wyniku.</p>
+          <p>Zespół automatycznie testuje zasady diagnozy, zachowanie interfejsu i integracje. Ciągła integracja uruchamia analizę kodu, weryfikację typów, testy i budowę. Projekt używa też automatyzacji wdrożeń i monitoringu. Testy sprawdzają między innymi, czy wynik odzwierciedla odpowiedzi i czy krótsza ścieżka nadal prowadzi do poprawnego wyniku.</p>
+        </div>
+        <ol class="deep-timeline">
+          <li><time datetime="2026-08">Sierpień 2026</time><h3>Analiza zadań i CAT</h3><p>Zespół wdrożył asynchroniczną ocenę zadań, ich pulę i sesję adaptacyjną prowadzoną przez serwer.</p></li>
+          <li><time datetime="2026-09">Wrzesień 2026</time><h3>Punktacja i wykonanie zadań</h3><p>Ocena gotowości uwzględniła punkty częściowe i została dopracowana na podstawie punktów uzyskanych za odpowiedzi.</p></li>
+          <li><time datetime="2026-10">Październik 2026</time><h3>Wcześniejsze zakończenie</h3><p>Punkt pośredni stał się pełnoprawnym zakończeniem. Uczniowie mogli również kontynuować diagnozę.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="shell deep-section" id="responsible-ai">
+      <div class="deep-heading">
+        <h2>Projektowanie z myślą o uczniach i rodzicach</h2>
+        <p>Uczeń korzysta z Sary w ramach przygotowań do egzaminu. Rodzic lub opiekun może decydować o zgodzie na utworzenie konta. Zespół zaprojektował początek ścieżki z uwzględnieniem obu ról.</p>
+      </div>
+      <dl class="deep-choices">
+        <div>
+          <dt>Ścieżka dopasowana do wieku</dt>
+          <dd>Na początku aplikacja pyta o wiek ucznia i kieruje do zgody rodzica lub opiekuna, gdy jest ona wymagana. Rodzic może też uruchomić osobną ścieżkę dla dziecka.</dd>
+        </div>
+        <div>
+          <dt>Jasne wybory</dt>
+          <dd>Rejestracja rozdziela wymagane oświadczenia od opcjonalnych zgód. Prośby o dane kontaktowe pojawiają się tam, gdzie jest to potrzebne, na przykład do uzyskania zgody.</dd>
+        </div>
+        <div>
+          <dt>Rola AI</dt>
+          <dd>Zespół oceniał przydatność technologii głosowej dla młodszych uczniów. Rozmowa zapewnia wskazówki i informację zwrotną. Gotowość do egzaminu opiera się na odpowiedziach w zadaniach.</dd>
+        </div>
+        <div>
+          <dt>Zewnętrzna analiza prawna</dt>
+          <dd>Bartosz Danilczuk wspierał prace operacyjne i prawne, w tym zewnętrzną analizę prawną. W momencie opisanym w case study zespół nadal miał do wdrożenia część zaleceń.</dd>
+        </div>
+      </dl>
+      <figure class="deep-figure deep-consent">
+        <img width="1120" height="662" src="../../assets/screenshots/preview-parent-consent.webp" loading="lazy" decoding="async" alt="Ekran przekazania zgody pokazuje uczniowi, jak rodzic lub opiekun może kontynuować.">
+        <figcaption>Lokalny podgląd zgody rodzica na danych syntetycznych. Kod QR usunięto.</figcaption>
+      </figure>
+    </section>
+
+    <div class="shell deep-exit">
+      <a class="text-link" href="../">← Wróć do case study</a>
+      <a class="button" href="../demo/">Zobacz niezależne demonstratory</a>
+    </div>
+  </main>
+
+  <footer class="site-footer"><div class="shell footer-inner"><span>Sara Labs sp. z o.o.</span><a href="../">Case study Sara AI</a></div></footer>
+</body>
+</html>

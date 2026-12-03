@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="The engineering decisions behind Sara AI's adaptive exam diagnostic and age-aware onboarding.">
+  <title>Engineering decisions | Sara AI case study</title>
+  <link rel="icon" href="../assets/brand/sara-favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/fonts/type.css">
+  <link rel="stylesheet" href="../assets/styles/site.css">
+  <link rel="stylesheet" href="../assets/styles/deep-dive.css">
+  <link rel="alternate" hreflang="pl" href="../pl/technical/">
+</head>
+<body class="deep-page">
+  <a class="deep-skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="identity" href="../"><img src="../assets/brand/sara-logo-dark.svg" width="224" height="56" alt="Sara AI case study"></a>
+      <nav class="site-nav" aria-label="Case study">
+        <a href="../">Case study</a>
+        <a href="./" aria-current="page">Engineering</a>
+        <a href="../screens/">Screens</a>
+        <a href="../demo/">Demos</a>
+        <a class="language-link" href="../pl/technical/" hreflang="pl" lang="pl" aria-label="PL, wersja polska">PL</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="deep-hero">
+      <div class="shell">
+        <p class="eyebrow">Technology &amp; delivery</p>
+        <h1>Inside Lesson Zero</h1>
+        <p class="section-lead">Sara AI uses a short diagnostic to show students where to start preparing for an exam. The product estimates item difficulty, adapts to the answers and reports readiness for the exam the student chose.</p>
+        <nav class="deep-nav" aria-label="On this page">
+          <a href="#architecture">Architecture</a>
+          <a href="#diagnostic">Adaptive assessment</a>
+          <a href="#delivery">Engineering delivery</a>
+          <a href="#responsible-ai">Responsible AI</a>
+        </nav>
+      </div>
+    </div>
+
+    <section class="shell deep-section" id="architecture">
+      <div class="deep-two">
+        <div>
+          <h2>Who owns the session state?</h2>
+          <p>Lesson Zero combines task solving with an AI voice interaction. The browser renders tasks and manages microphone controls and turn-taking. The backend owns session progression and grades answers. The interface and the diagnostic can therefore be tested against the same session rules.</p>
+          <p>During the rebuild, the team moved from a Flask prototype with HTML, JavaScript and SQLite to a React and TypeScript client, a FastAPI backend and PostgreSQL. Supabase Auth handles identity, and Google Cloud hosts application services. Separating client and server responsibilities gave the team clearer boundaries for parallel work, including UI changes, assessment rules and voice integration.</p>
+        </div>
+        <figure class="deep-figure">
+          <img width="468" height="398" src="../assets/diagrams/technical-architecture.svg" loading="lazy" decoding="async" alt="The React interface and FastAPI session services exchange task and session state. The browser hosts the realtime voice experience. The backend connects to the assessment engine, task bank and data.">
+          <figcaption>Lesson Zero responsibilities at a glance.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="shell deep-section" id="diagnostic">
+      <div class="deep-heading">
+        <h2>From item difficulty to exam readiness</h2>
+        <p>A task can use straightforward vocabulary and still be hard to answer. Its instructions, distractors and the reasoning it requires can change what it measures. The diagnostic considers those differences before using a task as evidence about a learner.</p>
+      </div>
+
+      <figure class="deep-figure deep-stages">
+        <picture>
+          <source media="(max-width: 47rem)" srcset="../assets/diagrams/diagnostic-stages-vertical.svg" width="360" height="358">
+          <img width="840" height="226" src="../assets/diagrams/diagnostic-stages.svg" loading="lazy" decoding="async" alt="Prepare the bank by estimating item difficulty. During Lesson Zero, use answers to update the skill estimate and select another task. At the end, interpret the observed evidence against the chosen exam.">
+        </picture>
+        <figcaption>Three stages of the diagnostic. Each stage answers a different question.</figcaption>
+      </figure>
+
+      <div class="deep-breakdown">
+        <section>
+          <header><span>Before the session</span><h3>How demanding is this task?</h3></header>
+          <div>
+            <p>Before a task reaches the learner, the team’s analysis compares language signals such as vocabulary, sentence structure and readability with the task format and its answer choices. Local language models add signals about language in context, and an LLM adds another estimate. The pipeline compares the estimates and reduces the influence of outliers. The experiment report describes a bank of about 300 items prepared with input from language education expert Marek Molenda.</p>
+            <p class="deep-flow"><span>Task content</span><span>Language and format signals</span><span>Estimated item difficulty</span></p>
+            <p>The Common European Framework of Reference for Languages (CEFR) gives a shared vocabulary for describing proficiency. A CEFR-aligned item label is an estimate about the task. CEFR proficiency judgments require evidence about what a learner can do across language activities.</p>
+          </div>
+        </section>
+
+        <section>
+          <header><span>During Lesson Zero</span><h3>What does this answer tell us?</h3></header>
+          <div>
+            <p>Computerized adaptive testing (CAT) updates an ability estimate as answers arrive. Sara AI uses an item response model to consider demonstrated performance in the context of task difficulty. The next item must offer useful evidence and fit the assessment, including variety of format and avoiding repeats.</p>
+            <p class="deep-flow deep-loop"><span>Choose an item</span><span>Observe the answer</span><span>Update the estimate</span></p>
+          </div>
+        </section>
+
+        <section>
+          <header><span>After the session</span><h3>What is the next study priority?</h3></header>
+          <div>
+            <p>The result summarizes evidence in the measured skill areas against the requirements of the selected exam. A difficult item contributes through what the learner demonstrates in the answer. A conversation with Sara can help the learner review the experience. The readiness result comes from task evidence.</p>
+            <p class="deep-flow"><span>Recorded task evidence</span><span>Exam requirements</span><span>Readiness feedback</span></p>
+            <p>The result guides practice. A formal qualification or prediction of exam performance would require separate evidence and validation.</p>
+          </div>
+        </section>
+      </div>
+
+      <p class="deep-ref">Reference for proficiency descriptions <a href="https://www.coe.int/en/web/common-european-framework-reference-languages/cefr-descriptors">Council of Europe CEFR descriptors</a>.</p>
+      <p><a class="text-link" href="../demo/#adaptive">Try an independent adaptive assessment demo →</a></p>
+    </section>
+
+    <section class="shell deep-section" id="delivery">
+      <div class="deep-two">
+        <div>
+          <h2>What changed as the diagnostic met real users</h2>
+          <p>Franciszek Rudziński built the core adaptive engine in August 2026 and contributed the initial exam-readiness scoring in September. Wiktor Witkowski worked on the learner flow and on changes that tied readiness to earned task credit and allowed an earlier finish. The team iterated on timing, partial credit, voice integration and result presentation.</p>
+          <p>The team runs automated tests for assessment rules, frontend behavior and integration flows. Continuous integration runs linting, type checks, tests and build checks. The project also uses deployment workflows and monitoring. The tests protect behavior that matters to the learner, such as a score reflecting answers and a shorter route still leading to a valid result.</p>
+        </div>
+        <ol class="deep-timeline">
+          <li><time datetime="2026-08">August 2026</time><h3>Item analysis and CAT</h3><p>The team built asynchronous item scoring, a task bank and a server-owned adaptive session.</p></li>
+          <li><time datetime="2026-09">September 2026</time><h3>Scoring and evidence</h3><p>Readiness scoring incorporated partial credit and was refined around credit earned from answers.</p></li>
+          <li><time datetime="2026-10">October 2026</time><h3>Earlier completion</h3><p>A mid-session checkpoint became a valid finish, with further assessment available for students who wanted to continue.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="shell deep-section" id="responsible-ai">
+      <div class="deep-heading">
+        <h2>Designing for students and parents</h2>
+        <p>The student uses Sara to prepare for an exam. The parent or guardian may need to decide whether to approve an account. The team designed the onboarding flow around those different roles.</p>
+      </div>
+      <dl class="deep-choices">
+        <div>
+          <dt>Age-aware entry</dt>
+          <dd>The onboarding experience asks the student’s age and provides a parent or guardian approval path where required. A parent can also start a separate route for their child.</dd>
+        </div>
+        <div>
+          <dt>Clear choices</dt>
+          <dd>The registration experience presents required acknowledgements separately from optional consent. Requests for contact information belong in the flow where they serve a purpose, such as obtaining approval.</dd>
+        </div>
+        <div>
+          <dt>Boundaries for AI</dt>
+          <dd>The team evaluated voice technology for its suitability for younger learners. They designed the voice interaction around guidance and feedback, with exam readiness based on task answers.</dd>
+        </div>
+        <div>
+          <dt>External legal review</dt>
+          <dd>Bartosz Danilczuk supported the operational and legal work, including external legal review. The team still had recommendations to address at the time of this case study.</dd>
+        </div>
+      </dl>
+      <figure class="deep-figure deep-consent">
+        <img width="1120" height="662" src="../assets/screenshots/preview-parent-consent.webp" loading="lazy" decoding="async" alt="The parent approval handoff screen tells the student how a parent or guardian can continue.">
+        <figcaption>Parent approval handoff in a local preview using synthetic data. The QR code is redacted.</figcaption>
+      </figure>
+    </section>
+
+    <div class="shell deep-exit">
+      <a class="text-link" href="../">← Back to the case study</a>
+      <a class="button" href="../demo/">Explore the independent demos</a>
+    </div>
+  </main>
+
+  <footer class="site-footer"><div class="shell footer-inner"><span>Sara Labs sp. z o.o.</span><a href="../">Sara AI case study</a></div></footer>
+</body>
+</html>

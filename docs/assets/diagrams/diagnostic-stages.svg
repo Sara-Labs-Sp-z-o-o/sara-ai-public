@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 226" fill="none" role="img" aria-labelledby="title description">
+  <title id="title">From task analysis to readiness feedback</title>
+  <desc id="description">Analyze the items before the session, update estimates from answers during the session, and interpret exam readiness afterward.</desc>
+  <rect x="1" y="1" width="838" height="224" fill="#1d3d31" stroke="#285945"/>
+  <g font-family="system-ui, sans-serif">
+    <g fill="#a9dbc0" font-size="15" letter-spacing="2">
+      <text x="38" y="55">BEFORE</text>
+      <text x="304" y="55">DURING</text>
+      <text x="580" y="55">AFTER</text>
+    </g>
+    <g fill="#faf6ef" font-size="34" font-family="Georgia, serif">
+      <text x="38" y="111">Analyze</text>
+      <text x="304" y="111">Adapt</text>
+      <text x="580" y="111">Interpret</text>
+    </g>
+    <g fill="#faf6ef" font-size="19">
+      <text x="38" y="155">Estimate how difficult</text>
+      <text x="38" y="184">each task is.</text>
+      <text x="304" y="155">Update the skill estimate</text>
+      <text x="304" y="184">as answers come in.</text>
+      <text x="580" y="155">Relate the evidence</text>
+      <text x="580" y="184">to the selected exam.</text>
+    </g>
+  </g>
+  <g stroke="#a9dbc0" stroke-width="2">
+    <path d="M236 94h40m-8-7 8 7-8 7m244-7h40m-8-7 8 7-8 7"/>
+  </g>
+</svg>

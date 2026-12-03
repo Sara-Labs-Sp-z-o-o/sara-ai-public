@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 468 398" fill="none" role="img" aria-labelledby="title description">
+  <title id="title">Architektura Lekcji Zero</title>
+  <desc id="description">Interfejs wymienia stan sesji z backendem, który nadzoruje diagnozę i dane. Przeglądarka obsługuje rozmowę.</desc>
+  <rect x="1" y="1" width="466" height="396" fill="#161b19" stroke="#527567"/>
+  <g stroke="#86d2ad" stroke-width="2">
+    <path d="M234 119V170M114 81H151M234 276V321"/>
+    <path d="m229 164 5 6 5-6m-10 150 5 6 5-6m-10-192 5-6 5 6m-84-50-6 5 6 5"/>
+  </g>
+  <rect x="151" y="42" width="279" height="77" fill="#232926" stroke="#527567"/>
+  <rect x="22" y="47" width="92" height="67" fill="#232926" stroke="#527567"/>
+  <rect x="38" y="170" width="392" height="106" fill="#1d3d31"/>
+  <rect x="38" y="321" width="392" height="50" fill="#232926" stroke="#527567"/>
+  <g font-family="system-ui, sans-serif" fill="#eff4f2">
+    <text x="168" y="74" font-size="21">Interfejs ucznia</text>
+    <text x="168" y="98" font-size="16">React / TypeScript</text>
+    <text x="68" y="75" font-size="15" text-anchor="middle">Rozmowa</text>
+    <text x="68" y="96" font-size="15" text-anchor="middle">na żywo</text>
+    <text x="250" y="150" font-size="15">Zadania i stan sesji</text>
+    <text x="234" y="352" font-size="18" text-anchor="middle">Pula zadań i dane</text>
+  </g>
+  <g font-family="system-ui, sans-serif" fill="#faf6ef" text-anchor="middle">
+    <text x="234" y="211" font-size="22">Usługi sesji</text>
+    <text x="234" y="243" font-size="17">FastAPI · Silnik diagnozy</text>
+  </g>
+</svg>

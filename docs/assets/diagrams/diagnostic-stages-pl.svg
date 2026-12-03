@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 226" fill="none" role="img" aria-labelledby="title description">
+  <title id="title">Od analizy zadań do oceny gotowości</title>
+  <desc id="description">Analiza zadań przed sesją, aktualizacja poziomu podczas sesji i interpretacja wyniku po sesji.</desc>
+  <rect x="1" y="1" width="838" height="224" fill="#1d3d31" stroke="#285945"/>
+  <g font-family="system-ui, sans-serif">
+    <g fill="#a9dbc0" font-size="15" letter-spacing="2">
+      <text x="38" y="55">PRZED</text>
+      <text x="304" y="55">W TRAKCIE</text>
+      <text x="580" y="55">PO</text>
+    </g>
+    <g fill="#faf6ef" font-size="34" font-family="Georgia, serif">
+      <text x="38" y="111">Analiza</text>
+      <text x="304" y="111">Adaptacja</text>
+      <text x="580" y="111">Interpretacja</text>
+    </g>
+    <g fill="#faf6ef" font-size="19">
+      <text x="38" y="155">Oszacuj trudność</text>
+      <text x="38" y="184">każdego zadania.</text>
+      <text x="304" y="155">Aktualizuj poziom</text>
+      <text x="304" y="184">po odpowiedziach.</text>
+      <text x="580" y="155">Odnieś wyniki</text>
+      <text x="580" y="184">do wymagań egzaminu.</text>
+    </g>
+  </g>
+  <g stroke="#a9dbc0" stroke-width="2">
+    <path d="M236 94h40m-8-7 8 7-8 7m244-7h40m-8-7 8 7-8 7"/>
+  </g>
+</svg>

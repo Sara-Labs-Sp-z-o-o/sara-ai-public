@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="How Sara Labs built its adaptive English exam diagnostic, tested it with Polish students and changed Lesson Zero in response.">
+  <title>Building Sara AI | Sara Labs case study</title>
+  <link rel="icon" href="assets/brand/sara-favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/fonts/type.css">
+  <link rel="stylesheet" href="assets/styles/site.css">
+  <link rel="stylesheet" href="assets/styles/case-study.css">
+  <script src="assets/scripts/journey.js" defer></script>
+  <link rel="alternate" hreflang="pl" href="pl/">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="identity" href="./" aria-current="page"><img src="assets/brand/sara-logo-dark.svg" width="224" height="56" alt="Sara AI case study"></a>
+      <nav class="site-nav" aria-label="Main navigation">
+        <a href="#challenge">Case study</a>
+        <a href="technical/">Engineering</a>
+        <a href="screens/">Screens</a>
+        <a class="nav-download" href="#downloads">Downloads <span aria-hidden="true">↓</span></a>
+        <a class="language-link" href="pl/" hreflang="pl" lang="pl" aria-label="PL, wersja polska">PL</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <article aria-labelledby="page-title">
+      <header class="cover">
+        <div class="shell cover-layout">
+          <div class="cover-copy">
+            <p class="eyebrow">Product case study <span aria-hidden="true">/</span> Sara Labs</p>
+            <h1 id="page-title">How Sara AI tested Lesson Zero</h1>
+            <p class="cover-summary">Sara Labs tested a free, adaptive English diagnostic with Polish students. The experiment showed where learners dropped off and what the team needed to change.</p>
+            <a class="cover-link" href="#results">Read the findings <span aria-hidden="true">↘</span></a>
+          </div>
+          <div class="cover-visual">
+            <img src="assets/screenshots/sara-cover.webp" width="502" height="579" fetchpriority="high" alt="Sara, the animated tutor shown on the public Sara AI student page">
+          </div>
+        </div>
+      </header>
+
+      <section class="summary-band" aria-label="Market experiment at a glance">
+        <div class="shell summary-layout">
+          <div class="summary-context">
+            <p class="eyebrow">Market experiment</p>
+            <p><time datetime="2026-09-01">1 September</time> to<br> <time datetime="2026-10-15">15 October 2026</time></p>
+          </div>
+          <dl class="summary-metrics">
+            <div><dt>Unique visitors</dt><dd>1,683</dd></div>
+            <div><dt>Diagnostic starts</dt><dd>431</dd></div>
+            <div><dt>Completed diagnoses</dt><dd>115</dd></div>
+          </dl>
+        </div>
+      </section>
+
+      <div class="shell article-layout">
+        <aside class="article-sidebar">
+          <nav class="article-nav" aria-label="In this case study">
+            <p class="eyebrow">Contents</p>
+            <a href="#challenge">The challenge</a>
+            <a href="#solution">What Sara Labs built</a>
+            <a href="#results">The market experiment</a>
+            <a href="#decisions">What changed</a>
+            <a href="#next">The next test</a>
+            <a href="#journey">Project timeline</a>
+          </nav>
+          <p class="article-credit">Sara Labs sp. z o.o.<br>Project status: 3 Dec 2026</p>
+        </aside>
+
+        <div class="story">
+          <section id="challenge" class="story-section" aria-labelledby="challenge-title">
+            <p class="eyebrow section-label">The challenge</p>
+            <h2 id="challenge-title">A useful first lesson begins with the right level</h2>
+            <p class="standfirst">Students preparing for the Polish eighth-grade examination (E8) or the Polish secondary school leaving examination (Matura) need to know what to practise. Parents often decide whether to pay for extra support.</p>
+            <p>Wiktor Witkowski built the first prototype in late 2025. It generated exam-style exercises and let students practise by voice. Feedback from teachers and examiners exposed a gap: a question could resemble an exam task while asking too much or too little of the learner.</p>
+            <p>That changed the starting point for the product. Sara Labs would first find out where a learner stood, using an adaptive diagnostic tied to the selected exam. The free first session became Lesson Zero.</p>
+
+            <section id="homepage-evolution" class="homepage-evolution" aria-labelledby="homepage-evolution-title">
+              <h3 id="homepage-evolution-title">How the Sara AI homepage evolved</h3>
+              <p>The prototype homepage invited families to choose a tutoring package. The December version leads students into a free diagnostic.</p>
+              <div class="homepage-screens">
+                <figure>
+                  <a class="screen-link" href="assets/screenshots/archive-landing.webp" aria-label="Open the full-size prototype homepage">
+                    <img src="assets/screenshots/archive-landing.webp" width="1440" height="814" loading="lazy" decoding="async" alt="Prototype homepage with a purple gradient, a drawn portrait of Sara and a button to choose a package.">
+                  </a>
+                  <figcaption>22 March 2026 prototype. Local render of the archived template.</figcaption>
+                </figure>
+                <figure>
+                  <a class="screen-link" href="assets/screenshots/live-student.webp" aria-label="Open the full-size December 2026 homepage">
+                    <img src="assets/screenshots/live-student.webp" width="1440" height="883" loading="lazy" decoding="async" alt="Dark Sara AI homepage with the tutor illustration and a button to start a free lesson.">
+                  </a>
+                  <figcaption>December 2026 public site.</figcaption>
+                </figure>
+              </div>
+            </section>
+          </section>
+
+          <section id="solution" class="story-section" aria-labelledby="solution-title">
+            <p class="eyebrow section-label">The build</p>
+            <h2 id="solution-title">From a voice prototype to Lesson Zero</h2>
+            <p>In March 2026, the growing team moved development to React and TypeScript with FastAPI, PostgreSQL and Supabase Auth. The rebuild separated interface work from application and assessment logic. The prototype had already begun the switch from ElevenLabs to OpenAI Realtime in February.</p>
+            <p>Wiktor led product, UX and delivery and contributed to the learner flow. Franciszek Rudziński led engineering, including the adaptive engine and early readiness scoring. Bartosz Danilczuk took on finance and business operations as the project entered incubation. The team used issues with an owner and a clear definition of done to coordinate the rebuild.</p>
+
+            <figure class="evidence-feature">
+              <a class="screen-link" href="assets/screenshots/preview-adaptive-task.webp" aria-label="Open full-size Lesson Zero task screenshot">
+                <img src="assets/screenshots/preview-adaptive-task.webp" width="934" height="545" loading="lazy" decoding="async" alt="Lesson Zero task interface with a multiple-choice exercise">
+              </a>
+              <figcaption>Lesson Zero exercise interface. Local product preview with a synthetic task.</figcaption>
+            </figure>
+
+            <ol class="diagnostic-steps" aria-label="How the diagnostic works">
+              <li><strong>Choose an exam</strong><span>The learner sets the target exam before starting.</span></li>
+              <li><strong>Answer adaptive tasks</strong><span>Task difficulty and prior answers inform the next question.</span></li>
+              <li><strong>See exam readiness</strong><span>The result describes what the tasks observed against the selected exam.</span></li>
+            </ol>
+            <div class="supporting-screens" aria-label="Exam selection and readiness">
+              <figure>
+                <a class="screen-link" href="assets/screenshots/experiment-exam-choice.webp" aria-label="Open full-size exam selection screenshot">
+                  <img src="assets/screenshots/experiment-exam-choice.webp" width="800" height="534" loading="lazy" decoding="async" alt="The selector offers the eighth-grade exam and two Matura levels">
+                </a>
+                <figcaption>Exam selection in the experiment-era preview.</figcaption>
+              </figure>
+              <figure>
+                <a class="screen-link" href="assets/screenshots/preview-readiness.webp" aria-label="Open full-size readiness result screenshot">
+                  <img src="assets/screenshots/preview-readiness.webp" width="560" height="800" loading="lazy" decoding="async" alt="Example readiness result with an overall estimate and skill breakdown">
+                </a>
+                <figcaption>Readiness result shown with synthetic data.</figcaption>
+              </figure>
+            </div>
+            <p>The team built separate entry points for learners and parents. Younger learners could involve a guardian when required. An account gave the learner a dashboard and access to a library of past exam papers.</p>
+            <p class="related-links"><a href="technical/">Read the engineering case study <span aria-hidden="true">↗</span></a><a href="screens/#learner">See the learner journey <span aria-hidden="true">↗</span></a></p>
+          </section>
+
+          <section id="results" class="story-section" aria-labelledby="results-title">
+            <p class="eyebrow section-label">The market experiment</p>
+            <h2 id="results-title">115 of 431 diagnostics were completed</h2>
+            <p>Sara Labs tracked product activity from 1 September to 15 October 2026 and ran a separate pricing-page test. The team also recruited students at the Perspektywy fairs in Łódź and Warsaw. Of 22 directly recruited testers, nine tried the product and filled out a survey, and five joined an in-depth interview.</p>
+            <div class="findings">
+              <figure class="funnel" aria-labelledby="funnel-title">
+                <h3 id="funnel-title">Lesson Zero funnel</h3>
+                <ol class="funnel-rows">
+                  <li><div><span>Unique visitors</span><strong>1,683</strong></div><i style="--share:100%" aria-hidden="true"></i></li>
+                  <li><div><span>Diagnostic starts</span><strong>431</strong></div><i style="--share:25.61%" aria-hidden="true"></i><small>25.6% of visitors</small></li>
+                  <li><div><span>Completed diagnoses</span><strong>115</strong></div><i style="--share:6.83%" aria-hidden="true"></i><small>26.7% of starts</small></li>
+                  <li><div><span>Registrations after diagnosis</span><strong>64</strong></div><i style="--share:3.80%" aria-hidden="true"></i><small>55.7% of completions</small></li>
+                </ol>
+                <figcaption>Bar lengths use all visitors as the baseline. Rates compare each step with the preceding step.</figcaption>
+              </figure>
+              <aside class="intent" aria-labelledby="intent-title">
+                <h3 id="intent-title">Purchase intent</h3>
+                <p class="intent-number">21%</p>
+                <p><strong>25 of 119</strong> pricing-page visitors clicked the purchase button. The team collected no payments.</p>
+              </aside>
+            </div>
+
+            <div class="data-table">
+              <table>
+                <caption>Targets and reported results</caption>
+                <thead><tr><th scope="col">Measure</th><th scope="col">Target</th><th scope="col">Observed</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">Unique visitors</th><td>2,000</td><td>1,683</td></tr>
+                  <tr><th scope="row">Lesson Zero interest / starts</th><td>271</td><td>431</td></tr>
+                  <tr><th scope="row">Completed diagnostics</th><td>228</td><td>115</td></tr>
+                  <tr><th scope="row">Registration among completers</th><td>30%</td><td>55.7%</td></tr>
+                  <tr><th scope="row">Purchase clicks among pricing visitors</th><td>3%</td><td>21.0%</td></tr>
+                  <tr><th scope="row">Purchase clicks in the E8 parent campaign</th><td>3%</td><td>2.2% (4 of 183)</td></tr>
+                </tbody>
+              </table>
+              <p class="fine-print">The Lesson Zero target counted clicks on the start button. The reported figure counts diagnostic starts. The comparison between E8 and Matura had unequal samples and did not justify choosing one segment.</p>
+            </div>
+            <details>
+              <summary>What the study can tell us</summary>
+              <p>The order of voice and tasks changed during the experiment. The observed drop-off cannot be attributed to voice alone. Eight respondents said the conversation felt unstressful and one skipped the question. These were perceptions from a small sample.</p>
+              <p>The pricing page measured intent at a proposed price. The diagnostic funnel measures first-session engagement. Neither measured repeat practice or learning gains.</p>
+            </details>
+          </section>
+
+          <section id="decisions" class="story-section" aria-labelledby="decisions-title">
+            <p class="eyebrow section-label">The response</p>
+            <h2 id="decisions-title">Show a first result sooner</h2>
+            <p>The team shortened Lesson Zero, fixed audio issues on iOS, and gave learners a choice once an early result was available. They could see it immediately or continue for a more detailed estimate. Sara Labs also introduced a route that let a parent pass the diagnostic to their child.</p>
+
+            <figure class="evidence-feature">
+              <a class="screen-link" href="assets/screenshots/preview-checkpoint.webp" aria-label="Open full-size screenshot of the Lesson Zero checkpoint">
+                <img src="assets/screenshots/preview-checkpoint.webp" width="896" height="699" loading="lazy" decoding="async" alt="Lesson Zero gives students a choice between seeing a first result and continuing the diagnostic">
+              </a>
+              <figcaption>The earlier result and the option to continue, shown in a local product preview.</figcaption>
+            </figure>
+
+            <h3>Revise the campaign alongside the product</h3>
+            <p>After weak initial ad performance, the team took a closer role in monitoring results, proposed creative and targeting changes to its partner, and produced three creator-style videos. The team also revised the pricing page and added a free-week offer to the price test.</p>
+            <dl class="campaign-comparison" aria-label="Observed campaign results, 15 September to 14 October 2026">
+              <div><dt>Creator-style videos</dt><dd>0.73% CTR</dd></div>
+              <div><dt>Product videos</dt><dd>0.41% CTR</dd></div>
+              <div><dt>Cost per click and lesson start</dt><dd>About 38% lower</dd></div>
+            </dl>
+            <p class="fine-print">The comparison was observational. Other campaign conditions changed during the period.</p>
+          </section>
+
+          <section id="next" class="story-section" aria-labelledby="next-title">
+            <p class="eyebrow section-label">The next test</p>
+            <h2 id="next-title">Will a learner return to practise?</h2>
+            <p>Sara Labs chose to focus on Daily Missions, short free exercises that reuse parts of Lesson Zero. As of December 2026, the live dashboard showed a locked preview. Return visits and mission completions still needed their own study.</p>
+            <div class="next-evidence">
+              <div class="editorial-note"><h3>Proposed Day 7 measure</h3><p>Group students by the date they first complete a mission. Measure how many complete another on day seven among students observed for the full seven days. Set the decision threshold before gathering the cohort.</p></div>
+              <figure>
+                <a class="screen-link" href="assets/screenshots/preview-daily-mission.webp" aria-label="Open full-size Daily Missions screenshot">
+                  <img src="assets/screenshots/preview-daily-mission.webp" width="490" height="727" loading="lazy" decoding="async" alt="Vocabulary flashcard in the Daily Missions development preview">
+                </a>
+                <figcaption>Daily Missions development preview.</figcaption>
+              </figure>
+            </div>
+            <p>The team is also developing organic acquisition, including social content, search and an AI discoverability initiative with PromptEye. A broader lesson offering depends on retention evidence, funding and readiness.</p>
+          </section>
+
+          <section id="journey" class="story-section" aria-labelledby="journey-title">
+            <p class="eyebrow section-label">Project timeline</p>
+            <h2 id="journey-title">From prototype to retention study</h2>
+            <ol class="timeline">
+              <li><time datetime="2025-11">Late 2025</time><a href="#challenge">Solo prototype and feedback from teachers</a><span>Completed</span></li>
+              <li><time datetime="2026-03">March 2026</time><a href="#solution">Platform rebuild begins and the team applies to Unicorn Hub 2.0</a><span>Completed</span></li>
+              <li><time datetime="2026-06">June 2026</time><a href="#solution">Team expands to cover business operations</a><span>Completed</span></li>
+              <li><time datetime="2026-08">July–August 2026</time><a href="screens/#learner">Lesson Zero MVP and incubation</a><span>Completed</span></li>
+              <li><time datetime="2026-09">September–October 2026</time><a href="#results">Market experiment and first-session changes</a><span>Completed</span></li>
+              <li><time datetime="2026-11">From November 2026</time><a href="#next">Daily Missions and retention design</a><span>In progress</span></li>
+              <li><time datetime="2027">2027</time><a href="#next">Consider PARP Component 2a and decide on a broader release</a><span>Conditional</span></li>
+            </ol>
+          </section>
+        </div>
+      </div>
+    </article>
+
+    <section id="downloads" class="resource-band" aria-labelledby="downloads-title">
+      <div class="shell resource-layout">
+        <div><p class="eyebrow">Sara Labs</p><h2 id="downloads-title">Read the evidence</h2></div>
+        <ul class="resource-list">
+          <li><a href="downloads/Sara-AI-Case-Study-EN.pdf" download>Case study in English <span>PDF ↓</span></a></li>
+          <li><a href="downloads/Sara-AI-Case-Study-PL.pdf" download><span lang="pl">Case study po polsku</span> <span>PDF ↓</span></a></li>
+          <li><a href="technical/">Engineering deep dive <span>Read ↗</span></a></li>
+          <li><a href="screens/">Product screenshots <span>Browse ↗</span></a></li>
+          <li><a href="demo/">Assessment demos <span>Try ↗</span></a></li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="shell footer-inner">
+      <span>Sara AI · A product of Sara Labs sp. z o.o.</span>
+      <a href="https://sara-ai.app/">Product website</a>
+      <a href="project/">Project notes</a>
+    </div>
+  </footer>
+</body>
+</html>

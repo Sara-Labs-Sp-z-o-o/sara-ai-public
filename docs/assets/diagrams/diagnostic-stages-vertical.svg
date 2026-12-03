@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 358" fill="none" role="img" aria-labelledby="title description">
+  <title id="title">From task analysis to readiness feedback</title>
+  <desc id="description">Analyze the items before the session, update estimates from answers during the session, and interpret exam readiness afterward.</desc>
+  <rect x="1" y="1" width="358" height="356" fill="#1d3d31" stroke="#285945"/>
+  <g stroke="#86d2ad" stroke-width="1.5">
+    <path d="M37 67v110m-5-7 5 7 5-7M37 181v109m-5-7 5 7 5-7"/>
+    <circle cx="37" cy="67" r="4" fill="#1d3d31"/>
+    <circle cx="37" cy="181" r="4" fill="#1d3d31"/>
+    <circle cx="37" cy="293" r="4" fill="#1d3d31"/>
+  </g>
+  <g fill="#a9dbc0" font-family="system-ui, sans-serif" font-size="12" letter-spacing="2">
+    <text x="64" y="43">BEFORE</text>
+    <text x="64" y="157">DURING</text>
+    <text x="64" y="269">AFTER</text>
+  </g>
+  <g fill="#faf6ef" font-family="Georgia, serif" font-size="28">
+    <text x="64" y="77">Analyze</text>
+    <text x="64" y="191">Adapt</text>
+    <text x="64" y="303">Interpret</text>
+  </g>
+  <g fill="#faf6ef" font-family="system-ui, sans-serif" font-size="14">
+    <text x="64" y="104">Estimate the difficulty of each task.</text>
+    <text x="64" y="218">Update the estimate as answers arrive.</text>
+    <text x="64" y="330">Relate evidence to the selected exam.</text>
+  </g>
+</svg>
